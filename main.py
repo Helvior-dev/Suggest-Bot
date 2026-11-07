@@ -163,6 +163,11 @@ async def handle_media(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
                 caption=full_caption,
                 parse_mode="HTML",
             )
+        else:
+            await update.message.reply_text(
+                "This media type is not supported. Send a photo, video, or document."
+            )
+            return
 
         await update.message.reply_text("Your media suggestion has been sent to administration.")
     except Exception as e:
@@ -172,7 +177,7 @@ async def handle_media(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
 async def main() -> None:
     if not BOT_TOKEN:
-        print("❌ Error: BOT_TOKEN is missing from .env file.")
+        print("Error: BOT_TOKEN is missing from .env file.")
         return
 
     application = ApplicationBuilder().token(BOT_TOKEN).build()
@@ -188,7 +193,7 @@ async def main() -> None:
         MessageHandler(filters.PHOTO | filters.VIDEO | filters.ATTACHMENT, handle_media)
     )
 
-    print("🚀 Telegram Suggestion Bot starting...")
+    print("Telegram Suggestion Bot starting...")
     await application.initialize()
     await application.start()
     await application.updater.start_polling()

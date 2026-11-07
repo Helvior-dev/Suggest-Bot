@@ -1,5 +1,6 @@
 # Virtual Environment
 venv/
+.venv/
 ENV/
 env/
 
@@ -19,3 +20,6 @@ __pycache__/
 # OS Specific
 .DS_Store
 Thumbs.db
+
+# Local project notes
+PROJECT_STATE.md
